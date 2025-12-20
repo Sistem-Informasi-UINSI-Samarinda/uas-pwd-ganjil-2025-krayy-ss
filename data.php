@@ -57,7 +57,7 @@ if (!$query) {
             <td><?= $row['alamat']; ?></td>
             <td><?= $row['keluhan_pasien']; ?></td>
             <td class="action">
-                <a href="edit.php <?= $row['id_pasien']; ?>" class="edit-btn">Edit</a>
+                <a href="edit.php?id=<?= $row['id_pasien']; ?>" class="edit-btn">Edit</a>
                 <a href="hapus.php?id=<?= $row['id_pasien']; ?>"
                    onclick="return confirm('Hapus data?')"
                    class="hapus-btn">Hapus</a>

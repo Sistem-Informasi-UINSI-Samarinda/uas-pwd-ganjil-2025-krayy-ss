@@ -1,3 +1,30 @@
+<?php
+include "config/koneksi.php";
+
+if (isset($_POST['simpan'])) {
+
+    $nama    = $_POST['nama'];
+    $jk      = $_POST['jenis_kelamin'];
+    $tgl     = $_POST['tgl_lahir'];
+    $telp    = $_POST['no_telepon'];
+    $alamat  = $_POST['alamat'];
+    $keluhan = $_POST['keluhan_pasien'];
+
+    $query = mysqli_query($koneksi, "
+        INSERT INTO pasien
+        (nama, jenis_kelamin, tgl_lahir, no_telepon, alamat, keluhan_pasien)
+        VALUES
+        ('$nama','$jk','$tgl','$telp','$alamat','$keluhan')
+    ");
+
+    if ($query) {
+        header("Location: data.php");
+        exit;
+    } else {
+        echo "Gagal menyimpan data!";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -20,7 +47,7 @@
     </ul>
 </nav>
 
-<h2 style="text-align: center;">Tambah Data Pasien</h2>
+<h2 class="page-title">Tambah Data Pasien</h2>
 
 <div class="form-box">
     <form method="post">
