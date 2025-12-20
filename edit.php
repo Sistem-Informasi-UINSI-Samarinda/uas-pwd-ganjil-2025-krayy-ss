@@ -1,70 +1,61 @@
 <?php
 include "config/koneksi.php";
 
-if (!isset($_GET['id'])) {
-    die("ID tidak ditemukan.");
-}
-$id = $_GET['id'];
+$query = mysqli_query($koneksi, "SELECT * FROM pasien");
 
-$sql   = "SELECT * FROM rumah_sakit.pasien WHERE id_pasien = '$id'";
-$query = mysqli_query($koneksi, $sql);
 if (!$query) {
     die("Query error: " . mysqli_error($koneksi));
 }
-$data = mysqli_fetch_assoc($query);
-if (!$data) {
-    die("Data tidak ditemukan.");
-}
-
-if (isset($_POST['update'])) {
-    $nama          = $_POST['nama'];
-    $jenis_kelamin = $_POST['jenis_kelamin'];
-    $tgl_lahir     = $_POST['tgl_lahir'];
-    $no_telepon    = $_POST['no_telepon'];
-    $alamat        = $_POST['alamat'];
-    $keluhan       = $_POST['keluhan_pasien'];
-
-    $sqlUpdate = "UPDATE rumah_sakit.pasien SET
-                    nama = '$nama',
-                    jenis_kelamin = '$jenis_kelamin',
-                    tgl_lahir = '$tgl_lahir',
-                    no_telepon = '$no_telepon',
-                    alamat = '$alamat',
-                    keluhan_pasien = '$keluhan'
-                  WHERE id_pasien = '$id'";
-
-    mysqli_query($koneksi, $sqlUpdate) or die("Update gagal: " . mysqli_error($koneksi));
-
-    // balik ke halaman utama
-    header("Location: data.php");
-    exit;
-}
 ?>
+
 <!DOCTYPE html>
 <html>
 <head>
     <title>Data Pasien</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="page-form">
+<body class="page-data" style="text-align: center;">
 
-<h2 class="page-title">Edit Data Pasien</h2>
+<h2>Data Pasien</h2>
+<a href="tambah.php" class="button">+ Tambah Pasien</a><br><br>
 
-<div class="form-box">
-    <form method="POST">
-        <!-- id disimpan -->
-        <input type="hidden" name="id" value="<?= $id ?>">
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Jenis Kelamin</th>
+            <th>Tanggal Lahir</th>
+            <th>No Telepon</th>
+            <th>Alamat</th>
+            <th>Keluhan</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
 
-        <input name="nama"          value="<?= $data['nama'] ?>">
-        <input name="jenis_kelamin" value="<?= $data['jenis_kelamin'] ?>">
-        <input name="tgl_lahir"     value="<?= $data['tgl_lahir'] ?>">
-        <input name="no_telepon"    value="<?= $data['no_telepon'] ?>">
-        <input name="alamat"        value="<?= $data['alamat'] ?>">
-        <input name="keluhan_pasien" value="<?= $data['keluhan_pasien'] ?>">
-
-        <button type="submit" name="update">Update</button>
-    </form>
-</div>
+    <tbody>
+    <?php
+    $no = 1;
+    while ($row = mysqli_fetch_assoc($query)) {
+    ?>
+        <tr>
+            <td><?= $no++; ?></td>
+            <td><?= $row['nama']; ?></td>
+            <td><?= $row['jenis_kelamin']; ?></td>
+            <td><?= $row['tgl_lahir']; ?></td>
+            <td><?= $row['no_telepon']; ?></td>
+            <td><?= $row['alamat']; ?></td>
+            <td><?= $row['keluhan_pasien']; ?></td>
+            <td class="action">
+                <a href="edit.php?id=<?= $row['id_pasien']; ?>" class="edit-btn">Edit</a>
+                <a href="hapus.php?id=<?= $row['id_pasien']; ?>"
+                   onclick="return confirm('Hapus data?')"
+                   class="hapus-btn">Hapus</a>
+            </td>
+        </tr>
+    <?php } ?>
+    </tbody>
+</table>
 
 </body>
 </html>

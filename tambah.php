@@ -1,54 +1,59 @@
-<?php
-include "config/koneksi.php";
-if (isset($_POST['simpan'])) {
-
-    $nama   = $_POST['nama'];
-    $jk     = $_POST['jenis_kelamin'];
-    $tgl    = $_POST['tgl_lahir'];
-    $telp   = $_POST['no_telepon'];
-    $alamat = $_POST['alamat'];
-    $keluhan= $_POST['keluhan_pasien'];
-
-    $query = "INSERT INTO pasien 
-    (nama, jenis_kelamin, tgl_lahir, no_telepon, alamat, keluhan_pasien)
-    VALUES 
-    ('$nama','$jk','$tgl','$telp','$alamat','$keluhan')";
-
-    $result = mysqli_query($koneksi, $query);
-
-    if (!$result) {
-        die("INSERT GAGAL: " . mysqli_error($koneksi));
-    }
-
-    header("Location: data.php");
-}
-?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Tambah Pasien</title>
+    <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="page-form">
-<h2 class="page-title">Tambah Pasien</h2>
-<form method="post">
-    Nama: <input type="text" name="nama" required><br><br>
 
-    Jenis Kelamin:
-    <select name="jenis_kelamin">
-        <option>Laki-laki</option>
-        <option>Perempuan</option>
-    </select><br><br>
+<body class="page-form page-bg">
 
-    Tanggal Lahir: <input type="date" name="tgl_lahir"><br><br>
-    No Telepon: <input type="text" name="no_telepon"><br><br>
-    Alamat: <input type="text" name="alamat"><br><br>
-    Keluhan:<br>
-    <textarea name="keluhan_pasien"></textarea><br><br>
+<nav class="navbar">
+    <div class="navbar-brand">Sistem Pasien</div>
 
-    <button type="submit" name="simpan">Simpan</button>
-</form>
+    <div class="burger-menu" id="burger">&#9776;</div>
+
+    <ul class="navbar-menu" id="menu">
+        <li><a href="index.php">Home</a></li>
+        <li><a href="data.php">Data Pasien</a></li>
+        <li><a href="tambah.php">Tambah Pasien</a></li>
+    </ul>
+</nav>
+
+<h2 style="text-align: center;">Tambah Data Pasien</h2>
+
+<div class="form-box">
+    <form method="post">
+
+        <input type="text" name="nama" placeholder="Nama Pasien" required>
+
+        <select name="jenis_kelamin" required>
+            <option value="">-- Jenis Kelamin --</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+        </select>
+
+        <input type="date" name="tgl_lahir" required>
+
+        <input type="text" name="no_telepon" placeholder="No Telepon" required>
+
+        <textarea name="alamat" placeholder="Alamat"></textarea>
+
+        <textarea name="keluhan_pasien" placeholder="Keluhan Pasien"></textarea>
+
+        <button type="submit" name="simpan">Simpan</button>
+
+    </form>
+</div>
+
+<script>
+    const burger = document.getElementById("burger");
+    const menu   = document.getElementById("menu");
+
+    burger.addEventListener("click", () => {
+        menu.classList.toggle("active");
+    });
+</script>
+
 </body>
 </html>

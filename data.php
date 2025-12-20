@@ -12,9 +12,19 @@ if (!$query) {
 <html>
 <head>
     <title>Data Pasien</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="page-data" style="text-align: center;">
+<body class="page-data page-bg" style="text-align: center;">
+
+<nav class="navbar">
+    <div class="navbar-brand">Sistem Pasien</div>
+    <div class="burger-menu" id="burger">&#9776;</div>
+    <ul class="navbar-menu" id = "menu">
+        <li><a href="index.php">Home</a></li>
+        <li><a href="data.php">Data Pasien</a></li>
+        <li><a href="tambah.php">Tambah Pasien</a></li>
+    </ul>
+</nav>
 
 <h2>Data Pasien</h2>
 <a href="tambah.php" class="button">+ Tambah Pasien</a><br><br>
@@ -47,7 +57,7 @@ if (!$query) {
             <td><?= $row['alamat']; ?></td>
             <td><?= $row['keluhan_pasien']; ?></td>
             <td class="action">
-                <a href="edit.php?id=<?= $row['id_pasien']; ?>" class="edit-btn">Edit</a>
+                <a href="edit.php <?= $row['id_pasien']; ?>" class="edit-btn">Edit</a>
                 <a href="hapus.php?id=<?= $row['id_pasien']; ?>"
                    onclick="return confirm('Hapus data?')"
                    class="hapus-btn">Hapus</a>
